@@ -1,4 +1,4 @@
-/* PokéSnap service worker (Fase 1), versión 9bc15c170f3d.
+/* PokéSnap service worker (Fase 1), versión f5228f224eb9.
    - Caché con nombre por versión: al activarse borra las cachés
      de versiones anteriores y toma el control (skipWaiting +
      clients.claim), nadie se queda atascado en una versión vieja.
@@ -7,7 +7,7 @@
    - chunk-000.txt y art/*.txt (URLs con ?v=versión): caché
      primero, se descargan una sola vez por versión.
    - Todo lo demás (online MQTT/ntfy, fuentes): sin tocar. */
-var VERSION = "9bc15c170f3d";
+var VERSION = "f5228f224eb9";
 var CACHE = "pokesnap-" + VERSION;
 self.addEventListener("install", function (event) {
   event.waitUntil(

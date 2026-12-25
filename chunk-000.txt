@@ -8687,6 +8687,21 @@ body.in-multi .multi-lane-cards .slot.multi-slot-empty{
   .download-game-banner small{display:block; margin-top:3px;
     font-family:var(--body,inherit); font-size:.86rem; font-weight:700; opacity:.85;}
 
+
+/* FASE 2 (2026-12-25): ningún nombre se corta a 390px.
+   La fuente sale de la longitud del nombre (--nlen, ya puesto
+   en card-name y mini-name) con margen para el contorno y la
+   cursiva: antes 146cqw/nlen dejaba Charmander al límite en
+   la pantalla inicial. Solo CSS, sin tocar cartas ni arte. */
+.card .card-plate .card-name{font-size:min(calc(118cqw/var(--nlen,7)),2.05em)!important;text-overflow:clip}
+.mini-name{font-size:min(1.35em,calc(7.6em/var(--nlen,7)))!important;text-overflow:clip}
+.mini.facedown .back-name{font-size:min(.84em,calc(7.6em/var(--nlen,7)))}
+.pack-foil-name{font-size:min(1.16rem,calc(46vw/var(--nlen,10)*1.55))}
+.pack-big .pack-foil-name{font-size:min(1.9rem,6.4vw,calc(72vw/var(--nlen,10)*1.55))}
+.loccard b{font-size:min(1rem,calc(30vw/var(--nlen,12)*1.7))}
+.loccard b.loc-name-sm{font-size:min(.85rem,calc(30vw/var(--nlen,14)*1.7))}
+.multi-card-name{font-size:min(.66rem,calc(22vw/var(--nlen,10)*1.6));text-overflow:clip}
+.starter-tag{font-size:min(.92rem,calc(30vw/var(--nlen,10)*1.6));white-space:nowrap}
 </style>
 <style>
 #boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;box-sizing:border-box;padding:24px;background:radial-gradient(900px 520px at 88% -8%,rgba(255,203,5,.20),transparent 60%),linear-gradient(180deg,#16205a 0%,#0d1330 52%,#090e26 100%);color:#f4f6ff;font-family:"Nunito","Segoe UI",system-ui,sans-serif}
@@ -20573,7 +20588,7 @@ function renderHome(){
       var c = CARDS[id];
       h += '<button class="starter-wrap" data-action="starter" data-id="'+id+'" '
          + 'aria-label="Elegir a '+esc(c.name)+'">'+cardHTML(c, "", true)
-         + '<span class="starter-tag">'+esc(c.name)+'</span></button>';
+         + '<span class="starter-tag" style="--nlen:'+Math.max(3,c.name.length)+'">'+esc(c.name)+'</span></button>';
     });
     h += '</div></div>';
     document.getElementById("app").innerHTML = h;
@@ -22540,7 +22555,7 @@ function packOverlayHTML(){
       + '<button class="pack-big" data-action="open-pack" style="background:' + pack.bg
       + '" aria-label="Toca para abrir el sobre de ' + esc(pack.name) + '">'
       + '<span class="pack-crimp top" aria-hidden="true"></span>'
-      + '<span class="pack-foil-name" aria-hidden="true">' + esc(pack.name) + '</span>'
+      + '<span class="pack-foil-name" aria-hidden="true" style="--nlen:'+Math.max(3,pack.name.length)+'">' + esc(pack.name) + '</span>'
       + artImg(CARDS[pack.mascot])
       + '<span class="pack-tearline" aria-hidden="true"></span>'
       + '<span class="ball" aria-hidden="true"></span>'
@@ -22685,7 +22700,7 @@ function renderShop(){
         + '<span class="pack-art'+categoryClasses(mascot)+'" style="background:'+pack.bg
         + (mascotTera ? ';--tera0:'+mascotTera[0]+';--tera1:'+mascotTera[1] : '')+'">'
         + '<span class="pack-crimp top" aria-hidden="true"></span>'
-        + '<span class="pack-foil-name">'+esc(pack.name)+'</span>'
+        + '<span class="pack-foil-name" style="--nlen:'+Math.max(3,pack.name.length)+'">'+esc(pack.name)+'</span>'
         + catFxHTML(mascot)
         + artImg(mascot,null,false,false,true)
         + '<span class="ball" aria-hidden="true"></span>'
@@ -25197,7 +25212,7 @@ function renderBattle(){
          + (game.locFx===li ? '<span class="loc-flash" style="animation-delay:'+revealDelay+'ms" aria-hidden="true"></span>'
              + '<span class="loc-ring" style="animation-delay:'+revealDelay+'ms" aria-hidden="true"></span>'
              + '<span class="loc-shock" aria-hidden="true"></span>' : '')
-         + '<b class="'+(shortLocName(zone.loc).length>=14?'loc-name-sm':'')+'">'
+         + '<b class="'+(shortLocName(zone.loc).length>=14?'loc-name-sm':'')+'" style="--nlen:'+Math.max(3,shortLocName(zone.loc).length)+'">'
          + esc(shortLocName(zone.loc))+'</b>'
          + '<span class="loc-effect">'+shortLocText(zone.loc)+'</span>'
          + (zone.broken ? '<span class="loc-broken-chip">🏛️ RUINAS · SIN EFECTO</span>' : '')
@@ -31317,7 +31332,7 @@ function multiLocCardHTML(loc, li, leaderTeam){
     + '<span class="loc-veil" aria-hidden="true"></span>'
     + (winCls === " win-mine" ? '<span class="loc-edge mine" aria-hidden="true"></span>' : '')
     + (winCls === " win-cpu" ? '<span class="loc-edge cpu" aria-hidden="true"></span>' : '')
-    + '<b class="'+(shortLocName(loc.loc).length >= 14 ? 'loc-name-sm' : '')+'">'
+    + '<b class="'+(shortLocName(loc.loc).length >= 14 ? 'loc-name-sm' : '')+'" style="--nlen:'+Math.max(3,shortLocName(loc.loc).length)+'">'
     + esc(shortLocName(loc.loc))+'</b>'
     + '<span class="loc-effect">'+shortLocText(loc.loc)+'</span>'
     + '</div></div>';
