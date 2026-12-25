@@ -16,5 +16,5 @@ La partida se guarda en el dispositivo de cada jugador.
 - Al abrir la página. el cargador descarga el chunk y monta el
   juego en la misma página.
 
-Versión: `f5228f224eb9` (chunk de 2.259.643 bytes,
+Versión: `9a4fd841fefe` (chunk de 2.262.340 bytes,
 2.066 imágenes de arte aparte).

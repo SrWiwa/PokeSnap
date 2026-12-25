@@ -18649,6 +18649,7 @@ var currentOpp = null;
 var game = null;
 var confirmReset = false;
 var pendingSaveImport = null; /* partida importada esperando confirmación */
+var pendingSaveImportInfo = ""; /* resumen de la importada para confirmar */
 var deckEdit = 0, deckMsg = "", collectionMsg = "", deckRenaming = false;
 var filterType = "", sortBy = "cost", filterSearch = "", filterOwned = "", filterEffect = "", filterGen = "";
 /* Rendimiento: rejillas paginadas (36 en 36), scroll conservado en
@@ -20753,7 +20754,10 @@ function renderStory(){
        }).join("");
   h += '<div class="footrow story-foot">'
      + (pendingSaveImport
-         ? '<button class="btn danger" data-action="save-import-yes">Sustituir mi partida por la importada</button>'
+         ? '<p class="scroll-hint" style="text-align:center">📂 Partida importada lista: '
+           + esc(pendingSaveImportInfo)
+           + '. Tu partida actual se sustituirá por esta (los niveles/XP nunca bajan: se conserva el máximo). ¿Confirmas?</p>'
+           + '<button class="btn danger" data-action="save-import-yes">Sustituir mi partida por la importada</button>'
            + '<button class="btn secondary" data-action="save-import-no">Cancelar</button>'
          : confirmReset
          ? '<button class="btn danger" data-action="reset-yes">Borrar progreso</button><button class="btn secondary" data-action="reset-no">Cancelar</button>'
@@ -30193,7 +30197,7 @@ document.getElementById("app").addEventListener("click", function(ev){
     var fi = document.getElementById("save-file");
     if(fi) fi.click();
   } else if(action === "save-import-no"){
-    pendingSaveImport = null; renderStory();
+    pendingSaveImport = null; pendingSaveImportInfo = ""; renderStory();
     showToast("Importación cancelada: tu partida sigue como estaba.");
   } else if(action === "save-import-yes"){
     if(pendingSaveImport){
@@ -30209,7 +30213,7 @@ document.getElementById("app").addEventListener("click", function(ev){
       saveCheckedStored = true;
       window.__POKESNAP_FORCE_SAVE = true; /* guardado en servidor: importacion confirmada */
       flushSave();
-      pendingSaveImport = null;
+      pendingSaveImport = null; pendingSaveImportInfo = "";
       showToast("📂 Partida importada. Recargando con tu progreso…");
       setTimeout(function(){ location.reload(); }, 600);
     }
@@ -30236,23 +30240,69 @@ document.getElementById("app").addEventListener("change", function(ev){
     var file = ev.target.files && ev.target.files[0];
     ev.target.value = "";
     if(!file) return;
+    /* Fase 3: validar el archivo ANTES de tocar nada. Una partida
+       exportada pesa muy poco; cualquier cosa enorme no es una
+       partida y no se lee siquiera. */
+    if(file.size > 10 * 1024 * 1024){
+      showToast("⚠️ Ese fichero es demasiado grande para ser una partida de PokéSnap.", true);
+      return;
+    }
     var reader = new FileReader();
+    reader.onerror = function(){
+      showToast("⚠️ No se pudo leer ese fichero. Tu partida sigue como estaba.", true);
+    };
     reader.onload = function(){
       try{
         var data = JSON.parse(String(reader.result || ""));
-        var imp = data && data.progress ? data.progress : data;
-        if(!imp || typeof imp !== "object" || !imp.starter
-           || !Array.isArray(imp.decks) || typeof imp.variants !== "object")
+        if(!data || typeof data !== "object" || Array.isArray(data))
           throw new Error("formato");
+        /* Sobre de exportacion: si viene, tiene que ser el nuestro.
+           Tambien se acepta el progreso suelto de copias antiguas. */
+        var imp;
+        if(data.progress !== undefined){
+          if(data.game !== "pokesnap-kanto" || data.version !== 1)
+            throw new Error("formato");
+          imp = data.progress;
+        } else imp = data;
+        function esObjeto(v){
+          return !!v && typeof v === "object" && !Array.isArray(v);
+        }
+        function esNumero(v){
+          return v === undefined || (typeof v === "number" && isFinite(v) && v >= 0);
+        }
+        function esLista(v){ return v === undefined || Array.isArray(v); }
+        if(!esObjeto(imp)
+           || typeof imp.starter !== "string" || !CARDS[imp.starter]
+           || !Array.isArray(imp.decks)
+           || !esObjeto(imp.variants)
+           || (imp.upgrades !== undefined && !esObjeto(imp.upgrades))
+           || !esLista(imp.completed) || !esLista(imp.rewards)
+           || !esLista(imp.packOwned) || !esLista(imp.claimed)
+           || !esNumero(imp.credits) || !esNumero(imp.gold)
+           || !esNumero(imp.collectionLevel) || !esNumero(imp.unlocked)
+           || !esNumero(imp.cubes))
+          throw new Error("formato");
+        imp.decks.forEach(function(d){
+          if(!esObjeto(d) || !Array.isArray(d.cards)
+             || d.cards.some(function(id){ return typeof id !== "string"; }))
+            throw new Error("formato");
+        });
         /* Los niveles importados se respetan tal cual: las
-           migraciones quedan marcadas y nada los reinicia. */
+           migraciones quedan marcadas y nada los reinicia. Nada se
+           sobrescribe todavia: primero confirma el jugador. */
         imp.levelV2 = true; imp.levelV3 = true; imp.levelV4 = true;
         pendingSaveImport = imp;
+        pendingSaveImportInfo = "inicial " + CARDS[imp.starter].name
+          + ", " + (Array.isArray(imp.completed) ? imp.completed.length : 0)
+          + " combates completados, nivel de colección "
+          + (imp.collectionLevel || 0) + ", " + imp.decks.length
+          + (imp.decks.length === 1 ? " mazo" : " mazos");
         confirmReset = false;
         renderStory();
-        showToast("📂 Partida leída. Confirma abajo para sustituir la actual.");
+        showToast("📂 Partida leída y validada. Confirma abajo para sustituir la actual.");
       }catch(e){
-        showToast("⚠️ Ese fichero no es una partida de PokéSnap.", true);
+        pendingSaveImport = null; pendingSaveImportInfo = "";
+        showToast("⚠️ Ese fichero no es una partida de PokéSnap. Tu partida sigue como estaba.", true);
       }
     };
     reader.readAsText(file);
