@@ -30,13 +30,20 @@ body{margin:0}
 <script>
 (function () {
   "use strict";
-  /* PokéSnap en GitHub Pages: el juego completo va partido en
-     archivos de texto chunk-*.txt (sin binarios). Se descargan,
-     se concatenan y se monta el HTML en esta misma página, así
-     el guardado local y el online quedan en este origen. */
-  var CHUNKS = ["chunk-000.txt", "chunk-001.txt", "chunk-002.txt", "chunk-003.txt", "chunk-004.txt", "chunk-005.txt", "chunk-006.txt", "chunk-007.txt"];
-  var VERSION = "3f183a64e84c";
-  var TOTAL = 35651313;
+  /* PokéSnap en GitHub Pages (Fase 1): el juego sin arte va en
+     chunk-000.txt y el arte en archivos art/<clave>.txt que solo
+     se piden al verse cada imagen. El service worker versionado
+     (sw.js) cachea chunk y arte; el HTML del cargador va siempre
+     a red primero para no quedarse en una versión antigua. Se
+     monta el juego en esta misma página, así el guardado local
+     y el online quedan en este origen. */
+  var CHUNKS = ["chunk-000.txt"];
+  var VERSION = "9bc15c170f3d";
+  var TOTAL = 2258333;
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js?v=" + VERSION)
+      .catch(function () { /* sin SW el juego carga igual */ });
+  }
   var msg = document.getElementById("boot-msg");
   var bar = document.getElementById("boot-bar");
   var received = 0;
