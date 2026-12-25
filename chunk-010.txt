@@ -5727,21 +5727,21 @@ var FAKEMON_IDS = [];
   ["fayun","Fayun",null,["Planta","Hada"],1,2,"buffAllies",1,null,null,0,310,"valencia"],
   ["lylumine","Lylumine","fayun",["Planta","Hada"],3,5,"restorePowerAllies",0,null,null,0,460,"valencia"],
   ["sylvanelia","Sylvanelia","lylumine",["Planta","Hada"],5,8,"ongoingBuff",2,null,null,0,570,"valencia"],
-  ["tauros-mediterranea","Tauros Forma Mediterránea","tauros",["Agua"],4,7,"debuff",2,null,null,0,540,"snap"],
-  ["gyarados-albufera","Gyarados Forma Albufera","gyarados",["Agua","Planta"],5,8,"buffAllies",2,null,null,0,560,"snap"],
-  ["arcanine-fallera","Arcanine Forma Fallera","arcanine",["Fuego"],5,8,"statusBurnAll",1,"end",null,0,560,"snap"],
-  ["starmie-azulejo","Starmie Forma Azulejo","starmie",["Agua","Psiquico"],4,6,"restorePowerAllies",0,null,null,0,520,"snap"],
-  ["ferrothorn-naranjal","Ferrothorn Forma Naranjal","ferrothorn",["Planta","Acero"],4,7,"ongoingBuff",1,null,null,0,540,"snap"],
-  ["dratini-marina","Dratini Forma Marina","dratini",["Dragon","Agua"],2,3,"buffAllies",1,null,null,0,320,"snap"],
-  ["salamence-sierra","Salamence Forma Sierra","salamence",["Dragon","Tierra"],6,9,"debuffAll",2,null,null,0,600,"snap"],
-  ["unown-escrita","Unown Forma Escrita","unown",["Psiquico"],2,3,"draw",1,null,null,0,330,"snap"],
-  ["lanturn-faro","Lanturn Forma Faro","lanturn",["Agua","Electrico"],4,6,"ongoingDebuffAll",1,null,null,0,500,"snap"],
-  ["torkoal-ceramica","Torkoal Forma Cerámica","torkoal",["Fuego","Roca"],4,7,"statusBurnAll",1,"end",null,0,520,"snap"],
-  ["pikachu-fallera","Pikachu Forma Fallera","pikachu",["Electrico","Hada"],3,4,"debuff",2,null,null,0,430,"snap"],
-  ["eevee-levantina","Eevee Forma Levantina","eevee",["Normal","Hada"],3,4,"buffAllies",1,null,null,0,420,"snap"],
-  ["slowpoke-albufera","Slowpoke Forma Albufera","slowpoke",["Agua","Planta"],3,5,"restorePowerAllies",0,null,null,0,440,"snap"],
-  ["gyarados-guardia-real","Gyarados Forma Guardia Real","gyarados",["Agua","Dragon"],6,9,"ongoingBuff",2,null,null,0,600,"snap"],
-  ["meowth-mercat","Meowth Forma Mercat","meowth",["Normal","Acero"],3,4,"energy",1,null,null,0,420,"snap"]
+  ["tauros-mediterranea","Tauros Snap","tauros",["Agua"],4,7,"debuff",2,null,null,0,540,"snap"],
+  ["gyarados-albufera","Gyarados Snap","gyarados",["Agua","Planta"],5,8,"buffAllies",2,null,null,0,560,"snap"],
+  ["arcanine-fallera","Arcanine Snap","arcanine",["Fuego"],5,8,"statusBurnAll",1,"end",null,0,560,"snap"],
+  ["starmie-azulejo","Starmie Snap","starmie",["Agua","Psiquico"],4,6,"restorePowerAllies",0,null,null,0,520,"snap"],
+  ["ferrothorn-naranjal","Ferrothorn Snap","ferrothorn",["Planta","Acero"],4,7,"ongoingBuff",1,null,null,0,540,"snap"],
+  ["dratini-marina","Dratini Snap","dratini",["Dragon","Agua"],2,3,"buffAllies",1,null,null,0,320,"snap"],
+  ["salamence-sierra","Salamence Snap","salamence",["Dragon","Tierra"],6,9,"debuffAll",2,null,null,0,600,"snap"],
+  ["unown-escrita","Unown Snap","unown",["Psiquico"],2,3,"draw",1,null,null,0,330,"snap"],
+  ["lanturn-faro","Lanturn Snap","lanturn",["Agua","Electrico"],4,6,"ongoingDebuffAll",1,null,null,0,500,"snap"],
+  ["torkoal-ceramica","Torkoal Snap","torkoal",["Fuego","Roca"],4,7,"statusBurnAll",1,"end",null,0,520,"snap"],
+  ["pikachu-fallera","Pikachu Snap","pikachu",["Electrico","Hada"],3,4,"debuff",2,null,null,0,430,"snap"],
+  ["eevee-levantina","Eevee Snap","eevee",["Normal","Hada"],3,4,"buffAllies",1,null,null,0,420,"snap"],
+  ["slowpoke-albufera","Slowpoke Snap","slowpoke",["Agua","Planta"],3,5,"restorePowerAllies",0,null,null,0,440,"snap"],
+  ["gyarados-guardia-real","Gyarados Snap","gyarados",["Agua","Dragon"],6,9,"ongoingBuff",2,null,null,0,600,"snap"],
+  ["meowth-mercat","Meowth Snap","meowth",["Normal","Acero"],3,4,"energy",1,null,null,0,420,"snap"]
   ];
   ROWS.forEach(function(r){
     var base = r[2] ? CARDS[r[2]] : null;
@@ -5778,7 +5778,7 @@ var FAKEMON_IDS = [];
           + (r[4] === 7 ? " Coste 7: en el último turno cuesta 6." : "")
         : faction === "Z"
         ? "Facción Z." + (r[4] === 7 ? " Coste 7: en el último turno cuesta 6." : "")
-        : snapForm ? "Forma Snap de la Región València."
+        : snapForm ? "Snap de la Región València."
         : valencia ? "Región València."
         : "",
       faction:faction, form:null, region:null,
