@@ -12,4 +12,4 @@ La partida se guarda en el dispositivo de cada jugador.
 - Al abrir la página, el cargador descarga los trozos, los une y
   monta el juego en la misma página.
 
-Versión de los trozos: `2e8c528d54b9` (11 archivos, 53.626.511 bytes en total).
+Versión de los trozos: `3f183a64e84c` (8 archivos, 35.651.313 bytes en total).
