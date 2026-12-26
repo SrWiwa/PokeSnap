@@ -7,7 +7,7 @@
    - chunk-000.txt y art/*.txt (URLs con ?v=versión): caché
      primero, se descargan una sola vez por versión.
    - Todo lo demás (online MQTT/ntfy, fuentes): sin tocar. */
-var VERSION = "ee2d700ff3e7";
+var VERSION = "26979966a4bd";
 var CACHE = "pokesnap-" + VERSION;
 self.addEventListener("install", function (event) {
   event.waitUntil(
@@ -58,7 +58,10 @@ self.addEventListener("fetch", function (event) {
   if (req.mode === "navigate" || path.slice(-1) === "/" ||
       /\/index\.html$/.test(path)) {
     event.respondWith(
-      fetch(req).then(function (res) {
+      /* no-cache: revalida contra la red; sin esto la caché HTTP
+         (Pages sirve max-age=600) puede devolver el index viejo
+         y la build nueva no se ve hasta que caduca. */
+      fetch(new Request(req, { cache: "no-cache" })).then(function (res) {
         if (res.ok) {
           var copy = res.clone();
           caches.open(CACHE).then(function (cache) {

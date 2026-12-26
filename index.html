@@ -38,10 +38,32 @@ body{margin:0}
      monta el juego en esta misma página, así el guardado local
      y el online quedan en este origen. */
   var CHUNKS = ["chunk-000.txt"];
-  var VERSION = "ee2d700ff3e7";
+  var VERSION = "26979966a4bd";
   var TOTAL = 2299592;
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js?v=" + VERSION)
+    /* Actualización: sw.js sin query y sin caché HTTP para detectar
+       la build nueva al abrir. Si un SW nuevo toma el control de
+       una pestaña que ya tenía uno (build anterior en memoria),
+       recarga una sola vez para montar el juego nuevo; sin esto
+       la pestaña sigue con las cartas viejas hasta cerrar y
+       reabrir. La guarda de tiempo evita bucles y no interrumpe
+       una partida ya en marcha pasado el primer minuto. */
+    var bootTime = Date.now();
+    var hadController = !!navigator.serviceWorker.controller;
+    var swReloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController || swReloading) return;
+      if (Date.now() - bootTime > 60000) return;
+      try {
+        var last = Number(sessionStorage.getItem("pokesnap-sw-reload") || 0);
+        if (Date.now() - last < 60000) return;
+        sessionStorage.setItem("pokesnap-sw-reload", String(Date.now()));
+      } catch (e) { /* sin sessionStorage, la guarda de arriba basta */ }
+      swReloading = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+      .then(function (reg) { return reg.update(); })
       .catch(function () { /* sin SW el juego carga igual */ });
   }
   var msg = document.getElementById("boot-msg");
