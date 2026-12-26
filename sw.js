@@ -7,7 +7,7 @@
    - chunk-000.txt y art/*.txt (URLs con ?v=versión): caché
      primero, se descargan una sola vez por versión.
    - Todo lo demás (online MQTT/ntfy, fuentes): sin tocar. */
-var VERSION = "1ab1b0eb50c8";
+var VERSION = "ee2d700ff3e7";
 var CACHE = "pokesnap-" + VERSION;
 self.addEventListener("install", function (event) {
   event.waitUntil(
