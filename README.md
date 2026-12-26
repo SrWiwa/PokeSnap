@@ -16,6 +16,6 @@ La partida se guarda en el dispositivo de cada jugador.
 - Al abrir la página. el cargador descarga el chunk y monta el
   juego en la misma página.
 
-Versión: `c6b64738e48b` (chunk de 2.338.195 bytes.
+Versión: `3448d6ac6ca8` (chunk de 2.338.859 bytes.
 2.276 imágenes de arte aparte. incluidas las 210 de los
 105 Fakemons nuevos con su Shiny).
